@@ -50,11 +50,11 @@ Almost all page content is hardcoded as constants in [`src/pages/Index.tsx`](src
 }
 ```
 
-Static assets (`cv.pdf`, `research_cv.pdf`, `profile.jpeg`, `photos/`, `og-image.jpg`, `robots.txt`) live in `public/` and are served from the site root.
+Static assets (`cv.pdf`, `research_cv.pdf`, `ai_engineer_cv.pdf`, `profile.jpeg`, `photos/`, `og-image.jpg`, `robots.txt`) live in `public/` and are served from the site root.
 
 ## CVs
 
-CV PDFs under `public/` are generated from YAML, not hand-uploaded. Each source file `cv/<name>.yaml` renders to `public/<name>.pdf` via [RenderCV](https://docs.rendercv.com/) (Typst under the hood — no LaTeX toolchain needed). Currently that is [`cv/research_cv.yaml`](cv/research_cv.yaml) → `public/research_cv.pdf`; add another CV by dropping a new `cv/<name>.yaml` in — no other change needed.
+CV PDFs under `public/` are generated from YAML, not hand-uploaded. Each source file `cv/<name>.yaml` renders to `public/<name>.pdf` via [RenderCV](https://docs.rendercv.com/) (Typst under the hood — no LaTeX toolchain needed). Currently those are [`cv/research_cv.yaml`](cv/research_cv.yaml) → `public/research_cv.pdf` and [`cv/ai_engineer_cv.yaml`](cv/ai_engineer_cv.yaml) → `public/ai_engineer_cv.pdf`; add another CV by dropping a new `cv/<name>.yaml` in — no other change needed.
 
 ```sh
 npm run cv       # rewrites every public/<name>.pdf from cv/*.yaml, ~1s each
