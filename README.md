@@ -8,18 +8,20 @@ Live at **[jossy.co.za](https://jossy.co.za)**.
 
 ## Stack
 
-- [Vite](https://vitejs.dev/) + React 18 + TypeScript
+- [Vite](https://vitejs.dev/) 8 + React 18 + TypeScript
 - Tailwind CSS with [shadcn/ui](https://ui.shadcn.com/) components (`src/components/ui`)
 - React Router (`/` and a catch-all 404)
 
 ## Local development
 
-Requires Node.js 20 (the version CI builds with).
+Requires Node.js 24 (the version CI builds with).
 
 ```sh
-npm install
-npm run dev      # http://localhost:8080
+npm ci
+npm run dev      # http://localhost:8080, this machine only
 ```
+
+To open the dev server from another device on your network, run `npm run dev -- --host`.
 
 Other scripts:
 
