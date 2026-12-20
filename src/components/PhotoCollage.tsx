@@ -118,9 +118,6 @@ const PhotoCollage = ({ photos }: { photos: Photo[] }) => {
             </button>
           ))}
       </div>
-      <p className="text-muted-foreground text-xs mt-4">
-        {photos.length} photos · click any photo to open it
-      </p>
 
       <DialogPrimitive.Root open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogPrimitive.Portal>

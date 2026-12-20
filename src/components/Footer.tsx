@@ -1,13 +1,46 @@
 import { useEffect, useState } from "react";
 import ScrambleText from "@/components/ScrambleText";
 
-interface LastFmTrack {
+// Public ListenBrainz username; its listens come from the Spotify connection in ListenBrainz settings.
+const LISTENBRAINZ_USER = "jaredjoss";
+const LISTENBRAINZ_API = `https://api.listenbrainz.org/1/user/${encodeURIComponent(LISTENBRAINZ_USER)}`;
+const LISTENBRAINZ_PROFILE = `https://listenbrainz.org/user/${encodeURIComponent(LISTENBRAINZ_USER)}/`;
+
+interface Listen {
+  listened_at?: number;
+  track_metadata: {
+    track_name: string;
+    artist_name: string;
+    additional_info?: { origin_url?: string; spotify_id?: string };
+  };
+}
+
+interface RecentTrack {
   name: string;
   artist: string;
   url: string;
   nowPlaying: boolean;
   timestamp: number | null;
 }
+
+const fetchLatestListen = async (path: string): Promise<Listen | undefined> => {
+  const response = await fetch(`${LISTENBRAINZ_API}/${path}`);
+  if (!response.ok) throw new Error(`ListenBrainz returned ${response.status}`);
+  const data: { payload?: { listens?: Listen[] } } = await response.json();
+  return data.payload?.listens?.[0];
+};
+
+const toRecentTrack = (listen: Listen, nowPlaying: boolean): RecentTrack => {
+  const { track_name, artist_name, additional_info } = listen.track_metadata;
+  const link = additional_info?.origin_url ?? additional_info?.spotify_id;
+  return {
+    name: track_name,
+    artist: artist_name,
+    url: link && /^https?:\/\//.test(link) ? link : LISTENBRAINZ_PROFILE,
+    nowPlaying,
+    timestamp: listen.listened_at ?? null,
+  };
+};
 
 const getTimeAgo = (timestamp: number): string => {
   const now = Date.now();
@@ -24,7 +57,7 @@ const getTimeAgo = (timestamp: number): string => {
 };
 
 const Footer = () => {
-  const [track, setTrack] = useState<LastFmTrack | null>(null);
+  const [track, setTrack] = useState<RecentTrack | null>(null);
   const [visitCount, setVisitCount] = useState<number | null>(null);
 
   useEffect(() => {
@@ -60,29 +93,12 @@ const Footer = () => {
 
   useEffect(() => {
     const fetchRecentTrack = async () => {
-      const apiKey = import.meta.env.VITE_LASTFM_API_KEY;
-      const username = import.meta.env.VITE_LASTFM_USERNAME;
-      
-      if (!apiKey || !username) return;
-
       try {
-        const response = await fetch(
-          `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${username}&api_key=${apiKey}&format=json&limit=1`
-        );
-        const data = await response.json();
-        const recentTrack = data.recenttracks?.track?.[0];
-        
-        if (recentTrack) {
-          setTrack({
-            name: recentTrack.name,
-            artist: recentTrack.artist["#text"],
-            url: recentTrack.url,
-            nowPlaying: recentTrack["@attr"]?.nowplaying === "true",
-            timestamp: recentTrack.date?.uts ? parseInt(recentTrack.date.uts) : null,
-          });
-        }
+        const playing = await fetchLatestListen("playing-now");
+        const listen = playing ?? (await fetchLatestListen("listens?count=1"));
+        if (listen) setTrack(toRecentTrack(listen, Boolean(playing)));
       } catch (error) {
-        console.error("Failed to fetch Last.fm track:", error);
+        console.error("Failed to fetch ListenBrainz track:", error);
       }
     };
 
