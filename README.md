@@ -100,6 +100,6 @@ The footer shows the track playing now, or the last one played, from [ListenBrai
 
 ## Deployment
 
-Hosted on GitHub Pages. Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds with Node 24 (`npm ci`, so `package-lock.json` must stay in sync) and publishes `dist/` to the `github-pages` environment — no `gh-pages` branch involved. Pull requests run the same build without deploying. Workflow actions are pinned to commit SHAs, and Dependabot opens a monthly PR to update them.
+Hosted on GitHub Pages. Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds with Node 24 (`npm ci`, so `package-lock.json` must stay in sync) and publishes `dist/` to the `github-pages` environment (no `gh-pages` branch). Pull requests run the same build without deploying. Workflow actions are pinned to commit SHAs, and Dependabot opens a monthly PR to update them.
 
 The custom domain is configured in the repository's Pages settings (`jossy.co.za`, with `www` as a CNAME to `jaredjoss.github.io`) rather than via a `CNAME` file in the repo. HTTPS is enforced.
