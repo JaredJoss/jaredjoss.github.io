@@ -94,16 +94,9 @@ The `design:` block controls fonts, colours, margins, and spacing, plus the row 
 
 Options are documented in the [RenderCV design reference](https://docs.rendercv.com/user_guide/structure_of_the_yaml_input_file/). The version is pinned in [`cv/requirements.txt`](cv/requirements.txt) because the design schema changes between minor releases.
 
-## Environment variables
+## Footer data
 
-The footer shows the most recent Last.fm track when these are set (create a `.env` locally; they're configured as repository secrets for CI):
-
-```sh
-VITE_LASTFM_API_KEY=...
-VITE_LASTFM_USERNAME=...
-```
-
-Both are inlined into the client bundle at build time, so treat the key as public. The footer's visit counter uses [GoatCounter](https://www.goatcounter.com/) (`jossy.goatcounter.com`) and needs no configuration.
+The footer shows the track playing now, or the last one played, from [ListenBrainz](https://listenbrainz.org/)'s public API. Listens come from the Spotify connection in ListenBrainz settings, and the username is `LISTENBRAINZ_USER` in [`src/components/Footer.tsx`](src/components/Footer.tsx). The visit counter uses [GoatCounter](https://www.goatcounter.com/) (`jossy.goatcounter.com`). Neither needs an API key or environment variables.
 
 ## Deployment
 
