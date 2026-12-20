@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ScrambleText from "@/components/ScrambleText";
 
-// Public ListenBrainz username; its listens come from the Spotify connection in ListenBrainz settings.
+// Public ListenBrainz username; Pano Scrobbler on my phone sends its listens.
 const LISTENBRAINZ_USER = "jaredjoss";
 const LISTENBRAINZ_API = `https://api.listenbrainz.org/1/user/${encodeURIComponent(LISTENBRAINZ_USER)}`;
 const LISTENBRAINZ_PROFILE = `https://listenbrainz.org/user/${encodeURIComponent(LISTENBRAINZ_USER)}/`;

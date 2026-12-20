@@ -96,7 +96,7 @@ Options are documented in the [RenderCV design reference](https://docs.rendercv.
 
 ## Footer data
 
-The footer shows the track playing now, or the last one played, from [ListenBrainz](https://listenbrainz.org/)'s public API. Listens come from the Spotify connection in ListenBrainz settings, and the username is `LISTENBRAINZ_USER` in [`src/components/Footer.tsx`](src/components/Footer.tsx). The visit counter uses [GoatCounter](https://www.goatcounter.com/) (`jossy.goatcounter.com`). Neither needs an API key or environment variables.
+The footer shows the track playing now, or the last one played, from [ListenBrainz](https://listenbrainz.org/)'s public API. Listens are sent from my phone by [Pano Scrobbler](https://kawaiidango.github.io/pano-scrobbler/) (keep the Spotify connection in ListenBrainz settings off, or every song is recorded twice), and the username is `LISTENBRAINZ_USER` in [`src/components/Footer.tsx`](src/components/Footer.tsx). The visit counter uses [GoatCounter](https://www.goatcounter.com/) (`jossy.goatcounter.com`). Neither needs an API key or environment variables.
 
 ## Deployment
 
